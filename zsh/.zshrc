@@ -8,8 +8,8 @@ unset LANGUAGE
 
 # shortcuts
 alias rm='rm -i'
-alias c='clear'
-
+alias c='clear -x'
+alias clear='clear -x'
 # PATH extension and EDITOR
 export PATH="$HOME/.local/bin:$PATH"
 export EDITOR=vim
@@ -76,6 +76,12 @@ bindkey '^[OB' down-line-or-beginning-search
 
 # starship
 eval "$(starship init zsh)"
+
+# batcat setting
+alias cat="bat --paging=never"
+
+# bat manpage setting
+eval "$(batman --export-env)"
 
 # fastfetch lauching
 if [[ -z "$NVIM" && -z "$GHOSTTY_QUICK_TERMINAL" ]]; then
