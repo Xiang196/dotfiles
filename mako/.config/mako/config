@@ -1,0 +1,42 @@
+# === 全局布局与交互 ===
+font=Maple Mono NF CN 10
+anchor=top-right
+width=340
+height=120
+outer-margin=10,14,10,14
+margin=6
+padding=12,14
+border-size=2
+border-radius=12
+icons=1
+max-icon-size=48
+max-visible=5
+default-timeout=5000
+ignore-timeout=0
+layer=overlay
+
+# 鼠标操作：左键默认动作 / 右键关闭单条 / 中键全部清空
+on-button-left=invoke-default-action
+on-button-right=dismiss
+on-button-middle=dismiss-all
+
+# === 默认兜底配色（Catppuccin Macchiato）===
+background-color=#24273ae6
+text-color=#cad3f5
+border-color=#8aadf4
+progress-color=over #363a4f
+
+# === matugen 动态配色接口（必须位于所有 [section] 之前）===
+include=~/.cache/matugen/mako-colors
+
+# === 分级与勿扰模式 ===
+[urgency=low]
+border-color=#6e738d
+default-timeout=3000
+
+[urgency=critical]
+border-color=#ed8796
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1
