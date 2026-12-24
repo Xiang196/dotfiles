@@ -1,0 +1,27 @@
+{
+  "cpu": {
+    "interval": 5,
+    "format": "󰻠",
+    "format-alt": "󰻠 <span size='11pt'>{usage}%</span>",
+    "tooltip": true,
+    "states": {
+      "warning": 75,
+      "critical": 90
+    }
+  },
+  "temperature": {
+    "interval": 5,
+    "hwmon-name": "k10temp",
+    "input-filename": "temp1_input",
+    "critical-threshold": 85,
+    "format": "{icon}",
+    "format-alt": "{icon} <span size='11pt'>{temperatureC}°C</span>",
+    "format-critical": "<span size='12pt'>󱗗 </span><span size='11pt'>{temperatureC}°C</span>",
+    "tooltip-format": "CPU (Tctl): {temperatureC}°C",
+    "format-icons": [
+      "",
+      "",
+      ""
+    ]
+  }
+}

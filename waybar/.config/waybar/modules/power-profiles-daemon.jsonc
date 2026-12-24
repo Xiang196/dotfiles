@@ -1,0 +1,13 @@
+{
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "󰓅  {profile}\n󰒓  CPU: {cpu_driver}\n󰌢  Platform: {platform_driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "󰶘",
+      "power-saver": ""
+    }
+  }
+}

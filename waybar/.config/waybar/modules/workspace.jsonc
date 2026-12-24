@@ -1,0 +1,39 @@
+{
+  "niri/workspaces": {
+    "format": "{icon} {windows}",
+    "format-window-separator": " ",
+    "window-rewrite-default": "󰊠",
+    "window-rewrite": {
+      // --- Terminal & Dev ---
+      "app_id<com\\.mitchellh\\.ghostty> title<.*yazi.*>": "󰇥",
+      "app_id<com\\.mitchellh\\.ghostty> title<.*nvim.*>": "",
+      "app_id<com\\.mitchellh\\.ghostty>": "󰆍",
+      "app_id<org\\.neovim\\.nvim>": "",
+      "app_id<code.*>": "󰨞",
+      "app_id<obsidian>": "󰹕",
+      // --- Web & Chat ---
+      "app_id<firefox.*>": "",
+      "app_id<com\\.tencent\\.wechat|wechat>": "",
+      "app_id<QQ|qq>": "",
+      "app_id<discord>": "",
+      "app_id<[Cc]lash[- ]?[Vv]erge.*>": "󰖂",
+      // --- Files & Media ---
+      "app_id<org\\.kde\\.dolphin>": "",
+      "app_id<org\\.kde\\.okular>": "",
+      "app_id<mpv>": "󰕼",
+      "app_id<vlc>": "󰕼",
+      "app_id<imv>": "󰄄",
+      // --- System ---
+      "app_id<org\\.pulseaudio\\.pavucontrol|pavucontrol>": "󱕂",
+      "app_id<org\\.kde\\.kcmshell.*>": "󰒓",
+      "app_id<xdg-desktop-portal.*>": ""
+    },
+    "format-icons": {
+      "active": "󰮯",
+      "focused": "󰮯",
+      "default": "󰊠",
+      "urgent": "󰧵",
+      "empty": ""
+    }
+  }
+}

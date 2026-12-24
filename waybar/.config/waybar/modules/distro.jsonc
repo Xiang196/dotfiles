@@ -1,0 +1,22 @@
+{
+  "custom/distro": {
+    "format": "",
+    "on-click": "fuzzel",
+    "tooltip-format": "App Launcher (Fuzzel)"
+  },
+  "custom/terminal": {
+    "format": "󰆍",
+    "on-click": "ghostty",
+    "tooltip-format": "Ghostty"
+  },
+  "custom/files": {
+    "format": "",
+    "on-click": "dolphin",
+    "tooltip-format": "Dolphin"
+  },
+  "custom/browser": {
+    "format": "",
+    "on-click": "firefox",
+    "tooltip-format": "Firefox"
+  }
+}

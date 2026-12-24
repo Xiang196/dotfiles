@@ -1,0 +1,41 @@
+/*
+ * Waybar stylesheet for Niri
+ * Adapted from haikal-hakim/athena
+ *
+ * Color layering (matugen + Stow clean-repo workflow):
+ *   1. tokens/colors.css provides Catppuccin Macchiato fallback tokens (tracked in Git).
+ *   2. Once matugen is configured, uncomment the cache import below to override
+ *      color tokens dynamically without dirtying the dotfiles repository.
+ */
+@import "tokens/colors.css";
+/* @import url("file:///home/xiangsora196/.cache/matugen/waybar-colors.css"); */
+
+@import "tokens/state.css";
+@import "tokens/workspace.css";
+@import "tokens/widget.css";
+@import "tokens/batt-clock.css";
+@import "tokens/slider.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  min-height: 0px;
+  border: none;
+  border-radius: 0;
+  font-family: "Maple Mono NF CN", monospace;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+tooltip {
+  background-color: @surface_container;
+  border: 1px solid @outline_variant;
+  border-radius: 12px;
+}
+
+tooltip label {
+  color: @on_surface;
+  padding: 4px 8px;
+}
