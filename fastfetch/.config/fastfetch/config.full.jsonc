@@ -1,0 +1,53 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    // Ghostty 原生支持 Kitty 图形协议，直接渲染高清 PNG
+    // 如更喜欢字符画，可改回 "type": "file" 和 "~/.config/fastfetch/logo.txt"
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/logo_transparent.png",
+    "height": 18,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " » "
+  },
+  "modules": [
+    "title",
+    {
+      "type": "custom",
+      "format": "╭── Software ──────────────────────────────"
+    },
+    { "type": "os",       "key": "│  OS      " },
+    { "type": "kernel",   "key": "│ 󰌽 Kernel  " },
+    { "type": "uptime",   "key": "│ 󱎫 Uptime  " },
+    { "type": "packages", "key": "│ 󰏖 Packages" },
+    { "type": "shell",    "key": "│  Shell   " },
+    { "type": "de",       "key": "│ 󰇄 DE      " },
+    { "type": "wm",       "key": "│  WM      " },
+    { "type": "terminal", "key": "│ 󰞷 Terminal" },
+    {
+      "type": "custom",
+      "format": "├── Hardware ──────────────────────────────"
+    },
+    { "type": "host",     "key": "│ 󰌢 Host    " },
+    { "type": "display",  "key": "│ 󰍹 Display " },
+    { "type": "cpu",      "key": "│ 󰍛 CPU     ", "temp": true },
+    { "type": "gpu",      "key": "│ 󰢮 GPU     ", "temp": true },
+    { "type": "memory",   "key": "│ 󰟜 Memory  " },
+    { "type": "disk",     "key": "│ 󰋊 Disk    ", "folders": "/" },
+    { "type": "battery",  "key": "│ 󰁹 Battery " },
+    {
+      "type": "custom",
+      "format": "╰──────────────────────────────────────────"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "              \u001b[30m● \u001b[31m● \u001b[32m● \u001b[33m● \u001b[34m● \u001b[35m● \u001b[36m● \u001b[37m●"
+    }
+  ]
+}

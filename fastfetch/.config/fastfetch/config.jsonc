@@ -1,53 +1,82 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  // 紧凑型字符画配置（适配 niri 半屏/分屏终端）
+  // 完整大图版本已备份至 ~/.config/fastfetch/config.full.jsonc
+  // 需要时可运行: fastfetch -c ~/.config/fastfetch/config.full.jsonc
   "logo": {
-    // Ghostty 原生支持 Kitty 图形协议，直接渲染高清 PNG
-    // 如更喜欢字符画，可改回 "type": "file" 和 "~/.config/fastfetch/logo.txt"
-    "type": "kitty-direct",
-    "source": "~/.config/fastfetch/logo_transparent.png",
-    "height": 18,
+    // 默认自动使用内置的 EndeavourOS_small 字符画；也可加 "source": "arch_small" 更窄
+    "type": "small",
     "padding": {
-      "top": 1,
-      "left": 2,
-      "right": 3
+      "top": 3,
+      "left": 1,
+      "right": 2
     }
   },
   "display": {
-    "separator": " » "
+    "separator": " "
   },
   "modules": [
-    "title",
     {
       "type": "custom",
-      "format": "╭── Software ──────────────────────────────"
+      "key": "╭─────────╮"
     },
-    { "type": "os",       "key": "│  OS      " },
-    { "type": "kernel",   "key": "│ 󰌽 Kernel  " },
-    { "type": "uptime",   "key": "│ 󱎫 Uptime  " },
-    { "type": "packages", "key": "│ 󰏖 Packages" },
-    { "type": "shell",    "key": "│  Shell   " },
-    { "type": "de",       "key": "│ 󰇄 DE      " },
-    { "type": "wm",       "key": "│  WM      " },
-    { "type": "terminal", "key": "│ 󰞷 Terminal" },
     {
-      "type": "custom",
-      "format": "├── Hardware ──────────────────────────────"
+      "type": "title",
+      "key": "│ {#31} user  {#keys}│",
+      "format": "{user-name}"
     },
-    { "type": "host",     "key": "│ 󰌢 Host    " },
-    { "type": "display",  "key": "│ 󰍹 Display " },
-    { "type": "cpu",      "key": "│ 󰍛 CPU     ", "temp": true },
-    { "type": "gpu",      "key": "│ 󰢮 GPU     ", "temp": true },
-    { "type": "memory",   "key": "│ 󰟜 Memory  " },
-    { "type": "disk",     "key": "│ 󰋊 Disk    ", "folders": "/" },
-    { "type": "battery",  "key": "│ 󰁹 Battery " },
     {
-      "type": "custom",
-      "format": "╰──────────────────────────────────────────"
+      "type": "os",
+      "key": "│ {#32} os    {#keys}│",
+      "format": "{name}"
     },
-    "break",
+    {
+      "type": "kernel",
+      "key": "│ {#33}󰌽 kern  {#keys}│",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "│ {#34} wm    {#keys}│",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "terminal",
+      "key": "│ {#35}󰞷 term  {#keys}│",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "│ {#36} shell {#keys}│",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "cpu",
+      "key": "│ {#31}󰍛 cpu   {#keys}│",
+      "temp": true,
+      "format": "{name} {temperature}"
+    },
+    {
+      "type": "memory",
+      "key": "│ {#32}󰟜 mem   {#keys}│",
+      "format": "{used} / {total} ({percentage})"
+    },
+    {
+      "type": "uptime",
+      "key": "│ {#33}󱎫 up    {#keys}│"
+    },
     {
       "type": "custom",
-      "format": "              \u001b[30m● \u001b[31m● \u001b[32m● \u001b[33m● \u001b[34m● \u001b[35m● \u001b[36m● \u001b[37m●"
+      "key": "├─────────┤"
+    },
+    {
+      "type": "colors",
+      "key": "│ {#39} color {#keys}│",
+      "symbol": "circle"
+    },
+    {
+      "type": "custom",
+      "key": "╰─────────╯"
     }
   ]
 }
