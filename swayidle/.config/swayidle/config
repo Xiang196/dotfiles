@@ -1,0 +1,15 @@
+# 空闲 5 分钟（300 秒）自动锁屏
+timeout 300 'pgrep -x hyprlock >/dev/null || (hyprlock >/dev/null 2>&1 &)'
+
+# 空闲 5 分半（330 秒）关闭显示器背光，动键鼠后自动点亮
+timeout 330 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
+
+# 休眠/合盖前强制先锁屏，并等待 0.5s 确保锁屏渲染完成再放行挂起
+before-sleep 'pgrep -x hyprlock >/dev/null || (hyprlock >/dev/null 2>&1 & sleep 0.5)'
+
+# 休眠唤醒后确保屏幕立刻点亮
+after-resume 'niri msg action power-on-monitors'
+
+# 响应 loginctl lock-session 系统锁屏信号
+lock 'pgrep -x hyprlock >/dev/null || (hyprlock >/dev/null 2>&1 &)'
+

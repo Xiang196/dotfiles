@@ -277,6 +277,7 @@ layer-rule {
 spawn-at-startup "waybar"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "swayidle" "-w"
 
 // Startup environment
 environment {
