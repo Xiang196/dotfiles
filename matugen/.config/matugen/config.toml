@@ -22,3 +22,8 @@ output_path = '~/.cache/matugen/fuzzel-colors.ini'
 [templates.niri]
 input_path = '~/.config/matugen/templates/niri-colors.kdl'
 output_path = '~/.cache/matugen/niri-colors.kdl'
+
+[templates.cava]
+input_path = '~/.config/matugen/templates/cava-theme'
+output_path = '~/.cache/matugen/cava-theme'
+post_hook = 'pgrep -x cava >/dev/null && pkill -USR1 cava || true'
