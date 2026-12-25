@@ -70,15 +70,8 @@ window-width = 120
 window-height = 34
 
 # Background
-background-opacity = 1.00
+background-opacity = 0.85
 background-blur = false
-
-# Image
-background-image = ~/Pictures/Gino&Pigeon_glassed.png
-background-image-opacity = 0.04
-background-image-fit = cover
-background-image-position = center
-background-image-repeat = false
 
 # Theme
 theme = dark:Catppuccin Macchiato ,light:Catppuccin Latte

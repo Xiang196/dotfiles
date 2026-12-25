@@ -160,7 +160,7 @@ layout {
         // off
 
         // How many logical pixels the ring extends out from the windows.
-        width 4
+        width 2
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -216,7 +216,7 @@ layout {
     // You can enable drop shadows for windows.
     shadow {
         // Uncomment the next line to enable shadows.
-        // on
+        on
 
         // By default, the shadow draws only around its window, and not behind it.
         // Uncomment this setting to make the shadow draw behind its window.
@@ -354,11 +354,25 @@ window-rule {
     // block-out-from "screencast"
 }
 
-// Example: enable rounded corners for all windows.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+// 全局卡片圆角、裁剪与透明底防渗色
+window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+    draw-border-with-background false
+}
+
+// 未聚焦窗口轻度半透，突出当前焦点卡片
+window-rule {
+    match is-active=false
+    opacity 0.90
+}
+
+// Ghostty 原生背景毛玻璃（配合 config.ghostty 的 background-opacity）
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    background-effect {
+        blur true
+    }
 }
 
 binds {
