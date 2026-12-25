@@ -8,7 +8,7 @@
  *      color tokens dynamically without dirtying the dotfiles repository.
  */
 @import "tokens/colors.css";
-/* @import url("file:///home/xiangsora196/.cache/matugen/waybar-colors.css"); */
+@import url("file:///home/xiangsora196/.cache/matugen/waybar-colors.css");
 
 @import "tokens/state.css";
 @import "tokens/workspace.css";
