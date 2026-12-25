@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Pictures}"
+WALLPAPER_DIR="${WALLPAPER_DIR%/}"
+CACHE_LINK="$HOME/.cache/matugen/current-wallpaper"
+RANDOM_LABEL="[Random]"
+
+pick_random() {
+    local current_img=""
+    local chosen=""
+
+    if [[ -e "$CACHE_LINK" ]]; then
+        current_img="$(readlink -f "$CACHE_LINK" 2>/dev/null || true)"
+    fi
+
+    if [[ -n "$current_img" && -f "$current_img" ]]; then
+        chosen="$(
+            find "$WALLPAPER_DIR" \
+                -path "$WALLPAPER_DIR/Screenshots" -prune -o \
+                -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
+                -not -samefile "$current_img" \
+                -print0 \
+            | shuf -z -n 1 \
+            | tr -d '\0'
+        )"
+    fi
+
+    if [[ -z "$chosen" ]]; then
+        chosen="$(
+            find "$WALLPAPER_DIR" \
+                -path "$WALLPAPER_DIR/Screenshots" -prune -o \
+                -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
+                -print0 \
+            | shuf -z -n 1 \
+            | tr -d '\0'
+        )"
+    fi
+
+    if [[ -z "$chosen" ]]; then
+        echo "Error: 未在 $WALLPAPER_DIR 找到可用壁纸" >&2
+        exit 1
+    fi
+
+    printf '%s\n' "$chosen"
+}
+
+case "${1:-}" in
+    -r|--random)
+        target="$(pick_random)"
+        ;;
+    "")
+        choice="$(
+            {
+                printf '%s\n' "$RANDOM_LABEL"
+                find "$WALLPAPER_DIR" \
+                    -path "$WALLPAPER_DIR/Screenshots" -prune -o \
+                    -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
+                    -printf '%P\n' \
+                | sort
+            } | fuzzel --dmenu -p "Wallpaper: "
+        )" || exit 0
+
+        [[ -n "$choice" ]] || exit 0
+        if [[ "$choice" == "$RANDOM_LABEL" ]]; then
+            target="$(pick_random)"
+        else
+            target="$WALLPAPER_DIR/$choice"
+        fi
+        ;;
+    -h|--help)
+        echo "Usage: set-wallpaper [IMAGE | -r|--random]"
+        exit 0
+        ;;
+    *)
+        target="$1"
+        ;;
+esac
+
+if [[ ! -f "$target" ]]; then
+    echo "Error: 文件不存在: $target" >&2
+    exit 1
+fi
+
+img="$(realpath "$target")"
+
+awww img "$img" \
+    --transition-type fade \
+    --transition-duration 0.6 \
+    --transition-fps 240
+
+mkdir -p "$(dirname "$CACHE_LINK")"
+ln -sfn "$img" "$CACHE_LINK"
+
+matugen image "$img" -m dark

@@ -380,6 +380,8 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Mod+Shift+W hotkey-overlay-title="Switch Wallpaper: set-wallpaper" { spawn-sh "$HOME/.local/bin/set-wallpaper"; }
+    Mod+Ctrl+W hotkey-overlay-title="Random Wallpaper: set-wallpaper -r" { spawn-sh "$HOME/.local/bin/set-wallpaper -r"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
