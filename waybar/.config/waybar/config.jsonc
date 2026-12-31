@@ -14,6 +14,7 @@
     "./modules/power-profiles-daemon.jsonc",
     "./modules/workspace.jsonc",
     "./modules/idle-inhibitor.jsonc",
+    "./modules/mpris.jsonc",
     "./modules/audio.jsonc",
     "./modules/connections.jsonc",
     "./modules/battery.jsonc",
@@ -28,7 +29,8 @@
   "modules-center": [
     "power-profiles-daemon",
     "niri/workspaces",
-    "idle_inhibitor"
+    "idle_inhibitor",
+    "group/media"
   ],
   "modules-right": [
     "group/audio",

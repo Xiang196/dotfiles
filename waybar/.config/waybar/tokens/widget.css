@@ -35,6 +35,39 @@
   color: @secondary_fixed_dim;
 }
 
+#media {
+  margin: 4px 5px;
+  background-color: @surface_container;
+  border-radius: 20px;
+}
+
+#mpris {
+  padding: 6px 14px;
+  color: @primary;
+}
+
+#mpris.paused {
+  color: @on_surface_variant;
+}
+
+#custom-media-prev,
+#custom-media-play-pause,
+#custom-media-next {
+  padding: 6px 8px;
+  color: @secondary_fixed_dim;
+  transition: color 0.2s ease;
+}
+
+#custom-media-next {
+  padding-right: 14px;
+}
+
+#custom-media-prev:hover,
+#custom-media-play-pause:hover,
+#custom-media-next:hover {
+  color: @primary;
+}
+
 /*======= MODULE CAPSULES =======*/
 #audio,
 #connections,

@@ -1,0 +1,34 @@
+{
+  "mpris": {
+    "format": "{status_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "format-stopped": "",
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "dynamic-separator": " - ",
+    "dynamic-len": 32,
+    "ellipsis": "…",
+    "status-icons": {
+      "playing": "󰝚",
+      "paused": "󰏤"
+    },
+    "tooltip-format": "{player} ({status})\n󰝚 {title}\n󰠃 {artist}\n󰀥 {album}"
+  },
+  "custom/media-prev": {
+    "format": "󰒮",
+    "tooltip-format": "上一首",
+    "on-click": "playerctl previous"
+  },
+  "custom/media-play-pause": {
+    "format": "󰐎",
+    "tooltip-format": "播放 / 暂停",
+    "on-click": "playerctl play-pause"
+  },
+  "custom/media-next": {
+    "format": "󰒭",
+    "tooltip-format": "下一首",
+    "on-click": "playerctl next"
+  }
+}

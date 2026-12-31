@@ -48,5 +48,18 @@
       "network",
       "bluetooth"
     ]
+  },
+  "group/media": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "mpris",
+      "custom/media-prev",
+      "custom/media-play-pause",
+      "custom/media-next"
+    ]
   }
 }
