@@ -436,6 +436,8 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
     Mod+Shift+W hotkey-overlay-title="Switch Wallpaper: set-wallpaper" { spawn-sh "$HOME/.local/bin/set-wallpaper"; }
     Mod+Ctrl+W hotkey-overlay-title="Random Wallpaper: set-wallpaper -r" { spawn-sh "$HOME/.local/bin/set-wallpaper -r"; }
+    Super+Alt+R repeat=false hotkey-overlay-title="OBS: Toggle Recording" { spawn-sh "$HOME/.local/bin/obs-record toggle"; }
+    Super+Alt+P repeat=false hotkey-overlay-title="OBS: Pause/Resume Recording" { spawn-sh "$HOME/.local/bin/obs-record pause"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
