@@ -22,6 +22,7 @@
       "app_id<org\\.kde\\.okular>": "",
       "app_id<mpv>": "󰕼",
       "app_id<vlc>": "󰕼",
+      "app_id<org\\.gnome\\.Decibels>": "󰎆",
       "app_id<imv>": "󰄄",
       // --- System ---
       "app_id<org\\.pulseaudio\\.pavucontrol|pavucontrol>": "󱕂",

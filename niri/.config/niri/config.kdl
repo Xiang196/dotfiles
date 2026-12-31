@@ -106,6 +106,10 @@ input {
     position x=1280 y=0
 }
 
+output "HDMI-A-1" {
+    mode "2560x1440@144.002"
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -388,6 +392,14 @@ window-rule {
     open-floating true
     default-column-width { fixed 750; }
     default-window-height { fixed 550; }
+}
+
+// Decibels 音频播放器设为居中悬浮卡片
+window-rule {
+    match app-id=r#"^org\.gnome\.Decibels$"#
+    open-floating true
+    default-column-width { fixed 640; }
+    default-window-height { fixed 360; }
 }
 
 // KDE 鉴权弹窗与文件选择器默认浮窗
